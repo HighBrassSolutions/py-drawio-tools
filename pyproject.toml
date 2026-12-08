@@ -45,6 +45,11 @@ pythonpath = [
     "src"
 ]
 
+# Store paths relative to the repo, so coverage data collected on the macOS test runner can be
+# reported on the Linux runner of the separate coverage job.
+[tool.coverage.run]
+relative_files = true
+
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"

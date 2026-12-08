@@ -18,8 +18,37 @@ jobs:
       - name: Install draw.io
         run: brew install --cask drawio
 
+      # Coverage is only collected here; the threshold is enforced by the separate coverage job.
       - name: Run Unit Tests
-        run: poetry run pytest --log-cli-level=INFO --junit-xml=artifacts/unit_tests.xml --cov=py_draw_io --cov-branch --cov-report=term-missing --cov-fail-under=100
+        run: poetry run pytest --log-cli-level=INFO --junit-xml=artifacts/unit_tests.xml --cov=py_draw_io --cov-branch --cov-report=
+
+      - name: Upload coverage data
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-data
+          path: .coverage
+          include-hidden-files: true
+
+  coverage:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Poetry
+        run: |
+          pip install poetry
+          poetry install
+
+      - name: Download coverage data
+        uses: actions/download-artifact@v4
+        with:
+          name: coverage-data
+
+      - name: Check coverage
+        run: poetry run coverage report --show-missing --fail-under=100
 
   type-checks:
     runs-on: ubuntu-latest

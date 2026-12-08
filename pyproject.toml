@@ -1,7 +1,7 @@
 [project]
 name = "py-drawio-tools"
-version = "0.1.4"
-description = "Allows for the creation, manipulation and export of draw.io diagrams in python"
+version = "1.0.0"
+description = "Allows for the creation, manipulation and export of draw.io diagrams in Python"
 authors = [
     { name = "Johannes Grothe", email = "johannesgrothe@proton.me" }
 ]

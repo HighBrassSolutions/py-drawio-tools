@@ -139,13 +139,15 @@ exporter.export(Path("example.drawio"), page="Overview", out_path=Path("images/b
 
 This exports the server and the database, but not the client or the arrow coming from it. When exporting part of a
 page, all marker layers are left out except the frame used as the boundary. That frame is kept, so make sure it is
-invisible if it shouldn't appear in the image. Whole-page exports (`limit_export=None`) use the file as it is,
-including the marker layers, which is why the frames should be invisible.
+invisible if it shouldn't appear in the image. Whole-page exports (`limit_export=None`) leave out all marker layers
+as well, as long as they are passed as `marker_layers`. Without `marker_layers`, the page is exported as it is,
+including any marker frames.
 
 You can also use any visible shape on a normal layer as the boundary, such as a container or a swimlane. It will
 then appear in the exported image as well.
 
 The source file is never modified. The filtered page is written to `temp_dir/diagrams/` and exported from there.
+This also applies to whole-page exports when `marker_layers` is set.
 
 ### Caching exports
 

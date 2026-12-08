@@ -7,7 +7,7 @@ import pytest
 
 from py_draw_io import SETTINGS
 from py_draw_io.cell_collection import CellNotFoundError, IllegalBoundaryError
-from py_draw_io.document import NoDrawioDocumentError
+from py_draw_io.document import Document, NoDrawioDocumentError
 from py_draw_io.exporter import DrawIoExporter, ExportFailedError, IllegalExtensionError, LayerConfigurationError
 from test.conftest import Timer
 
@@ -156,6 +156,30 @@ def test_success(tmp_path):
 def test_export_with_marker(tmp_path):
     out_path = tmp_path / "out.png"
     DrawIoExporter(marker_layers=["markers"]).export(FILE_FOR_TEST_PATH, "pagerino", out_path, "marker_geo_123")
+
+
+def test_full_export_without_marker_layers(tmp_path):
+    out_path = tmp_path / "out.png"
+    exporter = DrawIoExporter(temp_dir=tmp_path, marker_layers=["markers"])
+    exporter.export(FILE_FOR_TEST_PATH, "pagerino", out_path, None)
+
+    assert out_path.stat().st_size > 9000
+
+    temp_diagrams = list((tmp_path / "diagrams").iterdir())
+    assert len(temp_diagrams) == 1
+    page = Document.load(temp_diagrams[0]).get_diagram("pagerino")
+    assert [layer.id for layer in page.layers] == ["1"]
+    assert page.find_by_id("eERzdUeXhqdjQ1jmuvG7-1")
+    with pytest.raises(CellNotFoundError):
+        page.find_by_id("marker_geo_123")
+
+
+def test_full_export_no_normal_layers(tmp_path):
+    out_path = tmp_path / "out.png"
+    with pytest.raises(LayerConfigurationError):
+        DrawIoExporter(temp_dir=tmp_path, marker_layers=["1", "2"]).export(FILE_FOR_TEST_PATH, "pagerino", out_path,
+                                                                           None)
+    assert not out_path.is_file()
 
 
 def test_export_no_normal_layers(tmp_path):

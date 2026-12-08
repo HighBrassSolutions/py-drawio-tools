@@ -25,7 +25,7 @@ class GeometryCell(Cell, BoundaryContainer):
     def __init__(self, cell_id: str, style: dict[str, int | str | None] | None, value: str | None,
                  parent: Cell | Layer, top_left: Point, bottom_right: Point) -> None:
         """
-        Create a new instance for the ArrowCell class.
+        Create a new instance for the GeometryCell class.
 
         Args:
             cell_id: ID of the cell

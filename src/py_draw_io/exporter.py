@@ -54,7 +54,11 @@ class DrawIoExporter:
             quality: Quality index for the draw.io export. Can remain the default if no problems arise
             temp_dir: Directory where temporary diagrams are stored that need to be created
                 if only a part of a diagram is to be exported
-            marker_layers: IDs or names of marker layers
+            marker_layers: IDs or names of marker layers. Marker layers hold the shapes that mark the regions passed
+                as `limit_export`, and are left out of every export. In partial exports, the boundary shape itself
+                is kept if it lies on a marker layer, and all other (normal) layers keep only the cells inside the
+                boundary. Whole-page exports contain all normal layers in full. At least one normal layer is
+                required, otherwise a `LayerConfigurationError` is raised.
             use_cache: If True, existing files will not be overwritten.
                 If False, export will happen no matter what.
                 If None, Module settings will be used.
@@ -116,16 +120,23 @@ class DrawIoExporter:
             out_path /= f"{page}.png"
         return out_path
 
-    def _get_temp_diagram_path(self, source: Path, page_name: str, limit_export: str) -> Path:
+    def _get_temp_diagram_path(self, source: Path, page_name: str, limit_export: str | None) -> Path:
         """Create a path for a temporary diagram based on the file/page name and exported area."""
         source_file_name = Path(source).name.rstrip(".drawio").rstrip(".xml")
-        target_file_name = f"{source_file_name}_{page_name}_{limit_export}.drawio"
+        if limit_export:
+            target_file_name = f"{source_file_name}_{page_name}_{limit_export}.drawio"
+        else:
+            target_file_name = f"{source_file_name}_{page_name}.drawio"
         temp_file_path = self._temp / "diagrams" / target_file_name
         temp_file_path.parent.mkdir(parents=True, exist_ok=True)
         return temp_file_path
 
-    def _build_temp_file(self, source: Path, page_name: str, limit_export: str) -> Path:
-        """Create a temporary diagram only containing the exported page with the specific elements wanted."""
+    def _build_temp_file(self, source: Path, page_name: str, limit_export: str | None) -> Path:
+        """
+        Create a temporary diagram only containing the exported page without its marker layers.
+
+        If limit_export is set, the normal layers are additionally reduced to the cells inside that boundary.
+        """
         file_path = self._get_temp_diagram_path(source, page_name, limit_export)
         doc = Document.load(source)
         page = doc.get_diagram(page_name)
@@ -136,6 +147,11 @@ class DrawIoExporter:
 
         if not normal_layers:
             raise LayerConfigurationError("No normal layers were detected")
+
+        if limit_export is None:
+            page.layers = copy(normal_layers)
+            doc.save(file_path)
+            return file_path
 
         limit_geometry = page.find_by_id(limit_export)
         parent_layer = limit_geometry.parent_layer
@@ -154,8 +170,8 @@ class DrawIoExporter:
         doc.save(file_path)
         return file_path
 
-    def _export_part_of_diagram(self, source: Path, page_name: str, out_path: Path, limit_export: str) -> None:
-        """Export only a part of a diagram."""
+    def _export_filtered(self, source: Path, page_name: str, out_path: Path, limit_export: str | None) -> None:
+        """Export a page without its marker layers, optionally limited to the given boundary."""
         temp_file = self._build_temp_file(source, page_name, limit_export)
         self._export(temp_file, page_name, out_path)
 
@@ -186,6 +202,8 @@ class DrawIoExporter:
         """
         Export the given diagram (or a part of it) into an image.
 
+        Marker layers configured for this exporter are left out of the image, see `marker_layers`.
+
         Args:
             source: Location of the diagram to export
             page: Name of the sheet to export
@@ -202,7 +220,7 @@ class DrawIoExporter:
 
         export_path.parent.mkdir(parents=True, exist_ok=True)
 
-        if limit_export is None:
+        if limit_export is None and not self._marker_layers:
             self._export(source, page, export_path)
         else:
-            self._export_part_of_diagram(source, page, export_path, limit_export)
+            self._export_filtered(source, page, export_path, limit_export)

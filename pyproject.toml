@@ -1,12 +1,26 @@
 [project]
-name = "py.draw.io"
-version = "0.1.4"
-description = "Allows for the creation, manipulation and export of draw.io diagrams in python"
+name = "py-drawio-tools"
+version = "1.0.0"
+description = "Allows for the creation, manipulation and export of draw.io diagrams in Python"
 authors = [
     { name = "Johannes Grothe", email = "johannesgrothe@proton.me" }
 ]
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
+keywords = ["draw.io", "drawio", "diagrams", "diagram", "export", "png", "documentation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Documentation",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Software Development :: Documentation",
+    "Typing :: Typed",
+]
 dependencies = [
     "typer (>=0.25.0,<0.26.0)",
     "beautifulsoup4 (>=4.14.2,<5.0.0)",
@@ -14,16 +28,27 @@ dependencies = [
     "pydantic (>=2.13.0,<3.0.0)"
 ]
 
+[project.urls]
+Homepage = "https://github.com/HighBrassSolutions/py-drawio-tools"
+Documentation = "https://highbrasssolutions.github.io/py-drawio-tools/"
+Repository = "https://github.com/HighBrassSolutions/py-drawio-tools"
+Issues = "https://github.com/HighBrassSolutions/py-drawio-tools/issues"
+
+[tool.poetry]
 packages = [
     { include = "py_draw_io", from = "src" }
 ]
-
 include = ["src/py_draw_io/py.typed"]
 
 [tool.pytest.ini_options]
 pythonpath = [
     "src"
 ]
+
+# Store paths relative to the repo, so coverage data collected on the macOS test runner can be
+# reported on the Linux runner of the separate coverage job.
+[tool.coverage.run]
+relative_files = true
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

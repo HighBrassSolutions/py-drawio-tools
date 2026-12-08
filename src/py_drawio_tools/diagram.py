@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from bs4 import Tag
 
-from py_draw_io.arrow_cell import ArrowCell
-from py_draw_io.cell import Cell
-from py_draw_io.geometry_cell import GeometryCell
+from py_drawio_tools.arrow_cell import ArrowCell
+from py_drawio_tools.cell import Cell
+from py_drawio_tools.geometry_cell import GeometryCell
 
 from .cell_collection import CellCollection, CellNotFoundError
 from .errors import XmlDecodingError

@@ -1,6 +1,6 @@
-from py_draw_io.cell_collection import CellCollection
-from py_draw_io.layer import Layer
-from py_draw_io.point import Point
+from py_drawio_tools.cell_collection import CellCollection
+from py_drawio_tools.layer import Layer
+from py_drawio_tools.point import Point
 from test.cell import DummyCell
 from test.helpers import DummyBoundaryContainer
 

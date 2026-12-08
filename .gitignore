@@ -4,5 +4,5 @@ __pycache__
 /artifacts/
 /.coverage
 /temp/
-/.py_draw_io_cache
+/.py_drawio_tools_cache
 *.bkp

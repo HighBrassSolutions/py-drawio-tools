@@ -1,8 +1,8 @@
-"""Helper functions for py_draw_io."""
+"""Helper functions for py_drawio_tools."""
 
 from bs4 import Tag
 
-from py_draw_io.errors import XmlDecodingError
+from py_drawio_tools.errors import XmlDecodingError
 
 
 def get_string_attribute(data: Tag, key: str, default: str | None = None) -> str:

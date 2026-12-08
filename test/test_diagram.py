@@ -1,13 +1,13 @@
 import pytest
 
-from py_draw_io.arrow_cell import ArrowCell
-from py_draw_io.cell_collection import CellCollection
-from py_draw_io.diagram import Diagram
-from py_draw_io.errors import XmlDecodingError
-from py_draw_io.geometry_cell import GeometryCell
-from py_draw_io.graph_model import GraphModel
-from py_draw_io.layer import Layer
-from py_draw_io.point import Point
+from py_drawio_tools.arrow_cell import ArrowCell
+from py_drawio_tools.cell_collection import CellCollection
+from py_drawio_tools.diagram import Diagram
+from py_drawio_tools.errors import XmlDecodingError
+from py_drawio_tools.geometry_cell import GeometryCell
+from py_drawio_tools.graph_model import GraphModel
+from py_drawio_tools.layer import Layer
+from py_drawio_tools.point import Point
 from test.helpers import create_tag
 
 

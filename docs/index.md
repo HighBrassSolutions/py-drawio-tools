@@ -1,4 +1,4 @@
-# py.draw.io
+# py-drawio-tools
 
 Allows for the creation, manipulation and export of draw.io diagrams in python.
 
@@ -19,14 +19,14 @@ the source and target of arrows).
 ```python
 from pathlib import Path
 
-from py_draw_io.arrow_cell import ArrowCell
-from py_draw_io.cell_collection import CellCollection
-from py_draw_io.diagram import Diagram
-from py_draw_io.document import Document
-from py_draw_io.geometry_cell import GeometryCell
-from py_draw_io.graph_model import GraphModel
-from py_draw_io.layer import Layer
-from py_draw_io.point import Point
+from py_drawio_tools.arrow_cell import ArrowCell
+from py_drawio_tools.cell_collection import CellCollection
+from py_drawio_tools.diagram import Diagram
+from py_drawio_tools.document import Document
+from py_drawio_tools.geometry_cell import GeometryCell
+from py_drawio_tools.graph_model import GraphModel
+from py_drawio_tools.layer import Layer
+from py_drawio_tools.point import Point
 
 layer = Layer(CellCollection(), layer_id="1", name="Content")
 
@@ -56,7 +56,7 @@ page = Diagram("Overview",
                graph_model=GraphModel(grid_size=10,
                                       page_width=850,
                                       page_height=1100))
-Document([page], host="py.draw.io", agent="py.draw.io").save(Path("example.drawio"))
+Document([page], host="py-drawio-tools", agent="py-drawio-tools").save(Path("example.drawio"))
 ```
 
 The style dictionary maps directly to draw.io's style string (`key=value;...`). The special key `geometry_type`
@@ -93,7 +93,7 @@ calling the [draw.io desktop app](https://github.com/jgraph/drawio-desktop/relea
 By default, the exporter tries to use whatever is in PATH. Pass `draw_io` to use another one:
 
 ```python
-from py_draw_io.exporter import DrawIoExporter
+from py_drawio_tools.exporter import DrawIoExporter
 
 exporter = DrawIoExporter(draw_io=Path("/usr/bin/drawio"))
 exporter.export(Path("example.drawio"), page="Overview", out_path=Path("images/overview.png"), limit_export=None)
@@ -156,12 +156,12 @@ source file along with the images exported from it. It skips an export if the im
 file is unchanged since that image was exported:
 
 ```python
-from py_draw_io import SETTINGS
+from py_drawio_tools import SETTINGS
 
 SETTINGS.use_cache = True
 ```
 
-The cache is stored in `.py_draw_io_cache` in the working directory. It can also be enabled or disabled for a
+The cache is stored in `.py_drawio_tools_cache` in the working directory. It can also be enabled or disabled for a
 single exporter with `DrawIoExporter(use_cache=...)`, which takes precedence over the global setting.
 
 ## Architecture

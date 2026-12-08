@@ -2,8 +2,8 @@ from typing import cast
 
 from bs4 import BeautifulSoup, Tag
 
-from py_draw_io.boundary_container import BoundaryContainer
-from py_draw_io.point import Point
+from py_drawio_tools.boundary_container import BoundaryContainer
+from py_drawio_tools.point import Point
 
 
 class DummyBoundaryContainer(BoundaryContainer):

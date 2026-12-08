@@ -8,13 +8,13 @@ from typing import TYPE_CHECKING
 
 from bs4 import Tag
 
-from py_draw_io.errors import XmlDecodingError
-from py_draw_io.fittable import Fittable
-from py_draw_io.helpers import get_string_attribute
+from py_drawio_tools.errors import XmlDecodingError
+from py_drawio_tools.fittable import Fittable
+from py_drawio_tools.helpers import get_string_attribute
 
 if TYPE_CHECKING:
-    from py_draw_io.cell_collection import CellCollection
-    from py_draw_io.layer import Layer
+    from py_drawio_tools.cell_collection import CellCollection
+    from py_drawio_tools.layer import Layer
 
 
 class Cell(Fittable, ABC):

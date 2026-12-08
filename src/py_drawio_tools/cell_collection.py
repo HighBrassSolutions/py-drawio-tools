@@ -1,8 +1,8 @@
 """Module for the CellCollection class."""
 from collections.abc import Iterator
 
-from py_draw_io.boundary_container import BoundaryContainer
-from py_draw_io.cell import Cell
+from py_drawio_tools.boundary_container import BoundaryContainer
+from py_drawio_tools.cell import Cell
 
 
 class CellNotFoundError(Exception):

@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from py_draw_io.cache import CacheFile
+from py_drawio_tools.cache import CacheFile
 
 
 def test_file_not_found(tmp_path):

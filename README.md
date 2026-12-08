@@ -1,8 +1,8 @@
-# py.draw.io
+# py-drawio-tools
 
 Allows for the creation, manipulation and export of draw.io diagrams in Python.
 
-py.draw.io reads and writes `.drawio` files as a tree of Python objects (documents, pages, layers and cells), so
+py-drawio-tools reads and writes `.drawio` files as a tree of Python objects (documents, pages, layers and cells), so
 diagrams can be generated from code, edited programmatically and exported to images as part of a build.
 
 Its main feature is **exporting only part of a page**: mark a region with a shape and export just the cells that lie
@@ -19,7 +19,7 @@ each section of a document, without maintaining a copy of the diagram per image.
 
 ## Installation
 
-py.draw.io requires Python 3.10 or newer and is published on PyPI as `py-drawio-tools` (imported as `py_draw_io`):
+py-drawio-tools requires Python 3.10 or newer and is published on PyPI (imported as `py_drawio_tools`):
 
 ```shell
 pip install py-drawio-tools
@@ -52,7 +52,7 @@ By default, the exporter expects draw.io to be in PATH (`drawio`). If it isn't, 
 ```python
 from pathlib import Path
 
-from py_draw_io.exporter import DrawIoExporter
+from py_drawio_tools.exporter import DrawIoExporter
 
 exporter = DrawIoExporter(draw_io=Path("/snap/bin/drawio"))
 ```
@@ -82,7 +82,7 @@ Export the area of a diagram that is enclosed by the shape with the ID `frame_ba
 ```python
 from pathlib import Path
 
-from py_draw_io.exporter import DrawIoExporter
+from py_drawio_tools.exporter import DrawIoExporter
 
 exporter = DrawIoExporter(marker_layers=["Markers"])
 exporter.export(Path("architecture.drawio"), page="Overview", out_path=Path("images/backend.png"),
@@ -113,7 +113,7 @@ and docs). The checks below are the ones run in CI:
 
 ```shell
 uv sync
-uv run pytest --cov=py_draw_io --cov-branch --cov-fail-under=100
+uv run pytest --cov=py_drawio_tools --cov-branch --cov-fail-under=100
 uv run mypy .
 uv run ruff check .
 uv run mkdocs build --strict
@@ -135,4 +135,4 @@ the commit as `vX.Y.Z` and creates a GitHub release. Merges without a version bu
 
 ## License
 
-py.draw.io is released under the [MIT License](https://github.com/HighBrassSolutions/py-drawio-tools/blob/master/LICENSE).
+py-drawio-tools is released under the [MIT License](https://github.com/HighBrassSolutions/py-drawio-tools/blob/master/LICENSE).

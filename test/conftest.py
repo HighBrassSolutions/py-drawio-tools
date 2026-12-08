@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from py_draw_io import SETTINGS
+from py_drawio_tools import SETTINGS
 
 SETTINGS.use_cache = False
 

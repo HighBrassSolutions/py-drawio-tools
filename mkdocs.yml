@@ -1,4 +1,4 @@
-site_name: py.draw.io
+site_name: py-drawio-tools
 site_description: Allows for the creation, manipulation and export of draw.io diagrams in python
 site_url: https://highbrasssolutions.github.io/py-drawio-tools/
 repo_url: https://github.com/HighBrassSolutions/py-drawio-tools

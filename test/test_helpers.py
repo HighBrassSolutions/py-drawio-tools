@@ -2,8 +2,8 @@ import pytest
 from bs4 import Tag
 from bs4.element import AttributeValueList
 
-from py_draw_io.errors import XmlDecodingError
-from py_draw_io.helpers import get_optional_string_attribute, get_string_attribute
+from py_drawio_tools.errors import XmlDecodingError
+from py_drawio_tools.helpers import get_optional_string_attribute, get_string_attribute
 
 
 def test_get_string_attribute_success():

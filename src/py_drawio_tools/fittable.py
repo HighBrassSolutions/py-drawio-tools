@@ -1,7 +1,7 @@
 """Module for the 'Fittable' interface."""
 from abc import ABC, abstractmethod
 
-from py_draw_io.boundary_container import BoundaryContainer
+from py_drawio_tools.boundary_container import BoundaryContainer
 
 
 class Fittable(ABC):

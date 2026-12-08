@@ -21,7 +21,7 @@ jobs:
 
       # Coverage is only collected here; the threshold is enforced by the separate coverage job.
       - name: Run Unit Tests
-        run: uv run pytest --log-cli-level=INFO --junit-xml=artifacts/unit_tests.xml --cov=py_draw_io --cov-branch --cov-report=
+        run: uv run pytest --log-cli-level=INFO --junit-xml=artifacts/unit_tests.xml --cov=py_drawio_tools --cov-branch --cov-report=
 
       - name: Upload coverage data
         uses: actions/upload-artifact@v7

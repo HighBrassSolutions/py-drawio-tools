@@ -34,11 +34,13 @@ Documentation = "https://highbrasssolutions.github.io/py-drawio-tools/"
 Repository = "https://github.com/HighBrassSolutions/py-drawio-tools"
 Issues = "https://github.com/HighBrassSolutions/py-drawio-tools/issues"
 
-[tool.poetry]
-packages = [
-    { include = "py_draw_io", from = "src" }
-]
-include = ["src/py_draw_io/py.typed"]
+[tool.uv]
+# Install the test and docs groups by default, so `uv sync` and `uv run` set up the full dev environment.
+default-groups = "all"
+
+# The import name differs from the distribution name (py-drawio-tools), so it has to be set explicitly.
+[tool.uv.build-backend]
+module-name = "py_draw_io"
 
 [tool.pytest.ini_options]
 pythonpath = [
@@ -51,8 +53,8 @@ pythonpath = [
 relative_files = true
 
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
 
 [dependency-groups]
 test = [

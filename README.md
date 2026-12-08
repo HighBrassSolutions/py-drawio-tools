@@ -101,21 +101,22 @@ The documentation is built with [MkDocs](https://www.mkdocs.org/). It contains a
 overview generated from the code, and an API reference generated from the docstrings:
 
 ```shell
-poetry install
-poetry run mkdocs build --strict   # output in artifacts/docs/
-poetry run mkdocs serve            # live preview on http://127.0.0.1:8000
+uv sync
+uv run mkdocs build --strict   # output in artifacts/docs/
+uv run mkdocs serve            # live preview on http://127.0.0.1:8000
 ```
 
 ## Development
 
-The project uses [Poetry](https://python-poetry.org/). The checks below are the ones run in CI:
+The project uses [uv](https://docs.astral.sh/uv/). `uv sync` installs the package with all dependency groups (tests
+and docs). The checks below are the ones run in CI:
 
 ```shell
-poetry install
-poetry run pytest --cov=py_draw_io --cov-branch --cov-fail-under=100
-poetry run mypy .
-poetry run ruff check .
-poetry run mkdocs build --strict
+uv sync
+uv run pytest --cov=py_draw_io --cov-branch --cov-fail-under=100
+uv run mypy .
+uv run ruff check .
+uv run mkdocs build --strict
 ```
 
 The export tests call the draw.io desktop app, so it needs to be installed to run the full test suite.
@@ -126,7 +127,7 @@ Every merge to `master` is published to PyPI if the version in `pyproject.toml` 
 the version in the pull request:
 
 ```shell
-poetry version patch   # or minor / major
+uv version --bump patch   # or minor / major
 ```
 
 After the merge, the publish workflow waits for approval of the `pypi` environment, uploads the package, then tags

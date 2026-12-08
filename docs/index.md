@@ -1,6 +1,6 @@
 # py-drawio-tools
 
-Allows for the creation, manipulation and export of draw.io diagrams in python.
+Create, edit and export draw.io diagrams in Python, including exporting only the part of a page enclosed by a marker shape.
 
 See the **API Reference** in the navigation for the full documentation of every class and function, generated
 directly from the source code's docstrings.

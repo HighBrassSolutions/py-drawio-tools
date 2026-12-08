@@ -1,6 +1,11 @@
 # py-drawio-tools
 
-Allows for the creation, manipulation and export of draw.io diagrams in Python.
+[![Tests](https://github.com/HighBrassSolutions/py-drawio-tools/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/HighBrassSolutions/py-drawio-tools/actions/workflows/tests.yml?query=branch%3Amaster)
+[![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/HighBrassSolutions/py-drawio-tools/actions/workflows/tests.yml?query=branch%3Amaster)
+[![PyPI](https://img.shields.io/pypi/v/py-drawio-tools)](https://pypi.org/project/py-drawio-tools/)
+[![Python versions](https://img.shields.io/pypi/pyversions/py-drawio-tools)](https://pypi.org/project/py-drawio-tools/)
+
+Create, edit and export draw.io diagrams in Python, including exporting only the part of a page enclosed by a marker shape.
 
 py-drawio-tools reads and writes `.drawio` files as a tree of Python objects (documents, pages, layers and cells), so
 diagrams can be generated from code, edited programmatically and exported to images as part of a build.
@@ -19,7 +24,8 @@ each section of a document, without maintaining a copy of the diagram per image.
 
 ## Installation
 
-py-drawio-tools requires Python 3.10 or newer and is published on PyPI (imported as `py_drawio_tools`):
+py-drawio-tools requires Python 3.10 or newer and is published on [PyPI](https://pypi.org/project/py-drawio-tools/)
+(imported as `py_drawio_tools`):
 
 ```shell
 pip install py-drawio-tools

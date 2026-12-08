@@ -28,7 +28,7 @@ pip install py-drawio-tools
 To get the latest unreleased version, install it from GitHub instead:
 
 ```shell
-pip install git+https://github.com/HighBrassSolutions/py.draw.io.git
+pip install git+https://github.com/HighBrassSolutions/py-drawio-tools.git
 ```
 
 ### Installing draw.io
@@ -94,7 +94,7 @@ how the library is structured.
 
 ## Documentation
 
-The documentation is published at https://highbrasssolutions.github.io/py.draw.io/ and redeployed on every push to `master`.
+The documentation is published at https://highbrasssolutions.github.io/py-drawio-tools/ and redeployed on every push to `master`.
 
 The documentation is built with [MkDocs](https://www.mkdocs.org/). It contains a usage guide, an architecture
 overview generated from the code, and an API reference generated from the docstrings:
@@ -120,4 +120,4 @@ The export tests call the draw.io desktop app, so it needs to be installed to ru
 
 ## License
 
-py.draw.io is released under the [MIT License](https://github.com/HighBrassSolutions/py.draw.io/blob/master/LICENSE).
+py.draw.io is released under the [MIT License](https://github.com/HighBrassSolutions/py-drawio-tools/blob/master/LICENSE).

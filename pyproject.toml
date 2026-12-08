@@ -29,10 +29,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/HighBrassSolutions/py.draw.io"
-Documentation = "https://highbrasssolutions.github.io/py.draw.io/"
-Repository = "https://github.com/HighBrassSolutions/py.draw.io"
-Issues = "https://github.com/HighBrassSolutions/py.draw.io/issues"
+Homepage = "https://github.com/HighBrassSolutions/py-drawio-tools"
+Documentation = "https://highbrasssolutions.github.io/py-drawio-tools/"
+Repository = "https://github.com/HighBrassSolutions/py-drawio-tools"
+Issues = "https://github.com/HighBrassSolutions/py-drawio-tools/issues"
 
 [tool.poetry]
 packages = [

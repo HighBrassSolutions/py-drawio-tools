@@ -19,7 +19,13 @@ each section of a document, without maintaining a copy of the diagram per image.
 
 ## Installation
 
-py.draw.io requires Python 3.10 or newer. It is not published on PyPI yet, so install it from GitHub:
+py.draw.io requires Python 3.10 or newer and is published on PyPI as `py-drawio-tools` (imported as `py_draw_io`):
+
+```shell
+pip install py-drawio-tools
+```
+
+To get the latest unreleased version, install it from GitHub instead:
 
 ```shell
 pip install git+https://github.com/HighBrassSolutions/py.draw.io.git
@@ -111,3 +117,7 @@ poetry run ruff check src/py_draw_io
 ```
 
 The export tests call the draw.io desktop app, so it needs to be installed to run the full test suite.
+
+## License
+
+py.draw.io is released under the [MIT License](https://github.com/HighBrassSolutions/py.draw.io/blob/master/LICENSE).

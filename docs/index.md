@@ -121,12 +121,12 @@ document = Document.load(Path("example.drawio"))
 page = document.get_diagram("Overview")
 
 markers = Layer(CellCollection(),
-                layer_id="markers", 
-                ame="Markers")
+                layer_id="markers",
+                name="Markers")
 page.layers.append(markers)
 GeometryCell("frame_backend",
              {"fillColor": None, "strokeColor": None},
-             None, 
+             None,
              markers,
              top_left=Point(260, 20),
              bottom_right=Point(420, 260))

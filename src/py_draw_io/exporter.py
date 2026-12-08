@@ -54,7 +54,12 @@ class DrawIoExporter:
             quality: Quality index for the draw.io export. Can remain the default if no problems arise
             temp_dir: Directory where temporary diagrams are stored that need to be created
                 if only a part of a diagram is to be exported
-            marker_layers: IDs or names of marker layers
+            marker_layers: IDs or names of marker layers. Marker layers hold the (usually invisible) shapes that mark
+                the regions passed as `limit_export`, and are only taken into account for partial exports:
+                all marker layers are left out of the exported image, except for the boundary shape itself if it
+                lies on one. All other layers are treated as normal layers and keep only the cells inside the
+                boundary. At least one normal layer is required, otherwise a `LayerConfigurationError` is raised.
+                Whole-page exports ignore this setting and export the page including its marker layers.
             use_cache: If True, existing files will not be overwritten.
                 If False, export will happen no matter what.
                 If None, Module settings will be used.

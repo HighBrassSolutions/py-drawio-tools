@@ -3,13 +3,13 @@ from __future__ import annotations
 
 from bs4 import Tag
 
-from py_draw_io.boundary_container import BoundaryContainer
-from py_draw_io.cell import Cell
-from py_draw_io.cell_collection import CellCollection
-from py_draw_io.errors import XmlDecodingError
-from py_draw_io.helpers import get_optional_string_attribute, get_string_attribute
-from py_draw_io.layer import Layer
-from py_draw_io.point import Point
+from py_drawio_tools.boundary_container import BoundaryContainer
+from py_drawio_tools.cell import Cell
+from py_drawio_tools.cell_collection import CellCollection
+from py_drawio_tools.errors import XmlDecodingError
+from py_drawio_tools.helpers import get_optional_string_attribute, get_string_attribute
+from py_drawio_tools.layer import Layer
+from py_drawio_tools.point import Point
 
 
 class ArrowCell(Cell):

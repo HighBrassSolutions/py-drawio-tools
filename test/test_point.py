@@ -1,6 +1,6 @@
 import pytest
 
-from py_draw_io.point import Point
+from py_drawio_tools.point import Point
 from test.helpers import DummyBoundaryContainer
 
 

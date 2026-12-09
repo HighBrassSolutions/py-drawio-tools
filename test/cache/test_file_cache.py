@@ -1,4 +1,4 @@
-from py_draw_io.cache import FileCache
+from py_drawio_tools.cache import FileCache
 
 
 def test_new(tmp_path):

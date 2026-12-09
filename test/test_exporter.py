@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from py_draw_io import SETTINGS
-from py_draw_io.cell_collection import CellNotFoundError, IllegalBoundaryError
-from py_draw_io.document import Document, NoDrawioDocumentError
-from py_draw_io.exporter import DrawIoExporter, ExportFailedError, IllegalExtensionError, LayerConfigurationError
+from py_drawio_tools import SETTINGS
+from py_drawio_tools.cell_collection import CellNotFoundError, IllegalBoundaryError
+from py_drawio_tools.document import Document, NoDrawioDocumentError
+from py_drawio_tools.exporter import DrawIoExporter, ExportFailedError, IllegalExtensionError, LayerConfigurationError
 from test.conftest import Timer
 
 FILE_FOR_TEST_PATH = Path(__file__).parent / "test_diagram.drawio"
@@ -133,7 +133,7 @@ def test_export_subprocess_failure(tmp_path, monkeypatch):
     def fake_run(args, **_kwargs):
         return subprocess.CompletedProcess(args, returncode=1)
 
-    monkeypatch.setattr("py_draw_io.exporter.subprocess.run", fake_run)
+    monkeypatch.setattr("py_drawio_tools.exporter.subprocess.run", fake_run)
 
     with pytest.raises(ExportFailedError):
         DrawIoExporter().export(FILE_FOR_TEST_PATH, "pagerino", out_path, None)

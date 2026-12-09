@@ -1,7 +1,7 @@
 [project]
 name = "py-drawio-tools"
-version = "1.0.0"
-description = "Allows for the creation, manipulation and export of draw.io diagrams in Python"
+version = "1.1.0"
+description = "Create, edit and export draw.io diagrams in Python, including exporting only the part of a page enclosed by a marker shape"
 authors = [
     { name = "Johannes Grothe", email = "johannesgrothe@proton.me" }
 ]
@@ -22,10 +22,9 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "typer (>=0.25.0,<0.26.0)",
     "beautifulsoup4 (>=4.14.2,<5.0.0)",
     "lxml (>=6.0.2,<7.0.0)",
-    "pydantic (>=2.13.0,<3.0.0)"
+    "pydantic (>=2.13.0,<3.0.0)",
 ]
 
 [project.urls]
@@ -40,7 +39,7 @@ default-groups = "all"
 
 # The import name differs from the distribution name (py-drawio-tools), so it has to be set explicitly.
 [tool.uv.build-backend]
-module-name = "py_draw_io"
+module-name = "py_drawio_tools"
 
 [tool.pytest.ini_options]
 pythonpath = [

@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from bs4 import Tag
 
-from py_draw_io.cell_collection import CellCollection
-from py_draw_io.helpers import get_optional_string_attribute, get_string_attribute
+from py_drawio_tools.cell_collection import CellCollection
+from py_drawio_tools.helpers import get_optional_string_attribute, get_string_attribute
 
 
 class Layer:

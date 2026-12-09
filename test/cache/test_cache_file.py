@@ -4,7 +4,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from py_draw_io.cache import CacheFile
+from py_drawio_tools.cache import CacheFile
 
 
 def test_new(tmp_path):

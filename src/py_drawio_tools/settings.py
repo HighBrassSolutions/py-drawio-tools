@@ -1,9 +1,9 @@
 """Module for the settings class."""
 from pathlib import Path
 
-from py_draw_io.cache import CacheFile
+from py_drawio_tools.cache import CacheFile
 
-DEFAULT_CACHE_FILE = Path(".py_draw_io_cache")
+DEFAULT_CACHE_FILE = Path(".py_drawio_tools_cache")
 
 
 class Settings:

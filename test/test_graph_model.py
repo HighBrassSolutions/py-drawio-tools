@@ -1,4 +1,4 @@
-from py_draw_io.graph_model import GraphModel
+from py_drawio_tools.graph_model import GraphModel
 from test.helpers import create_tag
 
 

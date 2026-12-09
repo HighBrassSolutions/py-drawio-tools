@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from py_draw_io.cache import CacheFile, CacheValidationError
+from py_drawio_tools.cache import CacheFile, CacheValidationError
 
 
 def test_check_file(tmp_path):

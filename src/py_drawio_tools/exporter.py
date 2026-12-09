@@ -4,11 +4,11 @@ import subprocess
 from copy import copy
 from pathlib import Path
 
-from py_draw_io import SETTINGS
-from py_draw_io.boundary_container import BoundaryContainer
-from py_draw_io.cache import CacheValidationError
-from py_draw_io.cell_collection import CellCollection, IllegalBoundaryError
-from py_draw_io.document import Document
+from py_drawio_tools import SETTINGS
+from py_drawio_tools.boundary_container import BoundaryContainer
+from py_drawio_tools.cache import CacheValidationError
+from py_drawio_tools.cell_collection import CellCollection, IllegalBoundaryError
+from py_drawio_tools.document import Document
 
 DEFAULT_DRAWIO_LOCATION = Path("drawio")
 DEFAULT_QUALITY = 5

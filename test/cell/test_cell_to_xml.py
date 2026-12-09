@@ -1,5 +1,5 @@
-from py_draw_io.cell_collection import CellCollection
-from py_draw_io.layer import Layer
+from py_drawio_tools.cell_collection import CellCollection
+from py_drawio_tools.layer import Layer
 from test.cell import DummyCell
 
 PARENT_LAYER = Layer(CellCollection(), "p_layer_11")

@@ -1,7 +1,7 @@
-from py_draw_io.cell_collection import CellCollection
-from py_draw_io.geometry_cell import GeometryCell
-from py_draw_io.layer import Layer
-from py_draw_io.point import Point
+from py_drawio_tools.cell_collection import CellCollection
+from py_drawio_tools.geometry_cell import GeometryCell
+from py_drawio_tools.layer import Layer
+from py_drawio_tools.point import Point
 
 PARENT_LAYER = Layer(CellCollection(), "p_layer_11")
 

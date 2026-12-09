@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from bs4 import Tag
 
-from py_draw_io.helpers import get_string_attribute
+from py_drawio_tools.helpers import get_string_attribute
 
 DEFAULT_ATTRS = {"grid": 1, "guides": 10, "tooltips": 1,
                  "connect": 1, "arrows": 1, "fold": 1, "page": 1,

@@ -10,17 +10,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Poetry
-        run: |
-          pip install poetry
-          poetry install
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --locked
 
       - name: Install draw.io
         run: brew install --cask drawio
 
       # Coverage is only collected here; the threshold is enforced by the separate coverage job.
       - name: Run Unit Tests
-        run: poetry run pytest --log-cli-level=INFO --junit-xml=artifacts/unit_tests.xml --cov=py_draw_io --cov-branch --cov-report=
+        run: uv run pytest --log-cli-level=INFO --junit-xml=artifacts/unit_tests.xml --cov=py_draw_io --cov-branch --cov-report=
 
       - name: Upload coverage data
         uses: actions/upload-artifact@v7
@@ -37,10 +38,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Poetry
-        run: |
-          pip install poetry
-          poetry install
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --locked
 
       - name: Download coverage data
         uses: actions/download-artifact@v8
@@ -48,7 +50,7 @@ jobs:
           name: coverage-data
 
       - name: Check coverage
-        run: poetry run coverage report --show-missing --fail-under=100
+        run: uv run coverage report --show-missing --fail-under=100
 
   type-checks:
     runs-on: ubuntu-latest
@@ -57,13 +59,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Poetry
-        run: |
-          pip install poetry
-          poetry install
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --locked
 
       - name: Run mypy type-checks
-        run: poetry run mypy . --txt-report=artifacts
+        run: uv run mypy . --txt-report=artifacts
 
       - name: Show Report
         run: cat artifacts/index.txt
@@ -83,16 +86,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Poetry
-        run: |
-          pip install poetry
-          poetry install
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --locked
 
       - name: Run ruff code-style-checks for module
-        run: poetry run ruff check .
+        run: uv run ruff check .
 
       - name: Run ruff code-style-checks for scripts
-        run: poetry run ruff check scripts/
+        run: uv run ruff check scripts/
 
   docs-build:
     runs-on: ubuntu-latest
@@ -101,13 +105,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Poetry
-        run: |
-          pip install poetry
-          poetry install
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install dependencies
+        run: uv sync --locked
 
       - name: Build documentation
-        run: poetry run mkdocs build --strict
+        run: uv run mkdocs build --strict
 
       - name: Verify docs output exists
         run: test -f artifacts/docs/index.html

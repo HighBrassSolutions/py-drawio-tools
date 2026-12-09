@@ -1,7 +1,7 @@
 name: Publish
 
 # Runs on every merge to master, but only publishes when pyproject.toml carries a version
-# that isn't on PyPI yet. To release, bump the version (`poetry version patch|minor|major`) in the PR.
+# that isn't on PyPI yet. To release, bump the version (`uv version --bump patch|minor|major`) in the PR.
 on:
   push:
     branches: [ master ]
@@ -27,15 +27,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Poetry
-        run: pip install poetry
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
 
       # PyPI rejects re-uploads of an existing version, so merges without a version bump are skipped.
       - name: Check whether version is already on PyPI
         id: version
         run: |
-          version="$(poetry version -s)"
-          package="$(poetry version | cut -d' ' -f1)"
+          version="$(uv version --short)"
+          package="$(uv version | cut -d' ' -f1)"
           echo "version=${version}" >> "$GITHUB_OUTPUT"
           status="$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/${package}/${version}/json")"
           case "${status}" in
@@ -62,11 +62,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Poetry
-        run: pip install poetry
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Build package
-        run: poetry build
+        run: uv build
 
       - name: Upload distributions
         uses: actions/upload-artifact@v7
